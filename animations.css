@@ -1,0 +1,336 @@
+/* animations.css — birthday motion */
+
+@keyframes floaty {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-12px) rotate(1.5deg); }
+}
+
+@keyframes pulseGlow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(255, 77, 109, 0.35), 0 14px 32px rgba(225, 29, 72, 0.28); }
+  50% { box-shadow: 0 0 0 12px rgba(255, 77, 109, 0), 0 18px 40px rgba(225, 29, 72, 0.38); }
+}
+
+@keyframes shimmer {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 200% 50%; }
+}
+
+@keyframes blobMove {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(4%, -6%) scale(1.08); }
+  66% { transform: translate(-5%, 3%) scale(0.94); }
+}
+
+@keyframes riseIn {
+  from { opacity: 0; transform: translateY(28px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes slideLeft {
+  from { opacity: 0; transform: translateX(28px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes popIn {
+  from { opacity: 0; transform: scale(0.92); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes tickPop {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.12); }
+  100% { transform: scale(1); }
+}
+
+@keyframes lineGrow {
+  from { transform: scaleY(0); }
+  to { transform: scaleY(1); }
+}
+
+@keyframes arrowNudge {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(5px); }
+}
+
+@keyframes siteEnter {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes spinSlow {
+  to { transform: rotate(360deg); }
+}
+
+/* Gate atmosphere */
+.gate__glow {
+  animation: blobMove 10s ease-in-out infinite;
+}
+
+.gate__blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(40px);
+  pointer-events: none;
+  opacity: 0.55;
+  animation: blobMove 12s ease-in-out infinite;
+}
+
+.gate__blob--a {
+  width: min(42vw, 280px);
+  height: min(42vw, 280px);
+  top: 8%;
+  left: 8%;
+  background: rgba(255, 77, 109, 0.55);
+}
+
+.gate__blob--b {
+  width: min(36vw, 240px);
+  height: min(36vw, 240px);
+  right: 6%;
+  bottom: 18%;
+  background: rgba(255, 183, 3, 0.4);
+  animation-delay: -4s;
+}
+
+.gate__blob--c {
+  width: min(28vw, 180px);
+  height: min(28vw, 180px);
+  left: 40%;
+  bottom: 8%;
+  background: rgba(45, 212, 191, 0.35);
+  animation-delay: -7s;
+}
+
+.ticket {
+  animation: ticketIn 0.85s var(--ease) both, floaty 5.5s ease-in-out 1s infinite;
+}
+
+.ticket__age {
+  display: inline-block;
+  animation: pulseGlow 2.8s ease-in-out infinite;
+  border-radius: 12px;
+}
+
+.ticket__btn {
+  animation: pulseGlow 2.4s ease-in-out infinite;
+}
+
+.ticket__btn span {
+  display: inline-block;
+  animation: arrowNudge 1.2s ease-in-out infinite;
+}
+
+.gate__hint {
+  animation: riseIn 0.8s var(--ease) 0.5s both;
+}
+
+/* Site enter */
+.site.is-entering {
+  animation: siteEnter 0.7s var(--ease) both;
+}
+
+/* Hero */
+.hero__bg {
+  animation: blobMove 14s ease-in-out infinite;
+}
+
+.hero__orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(28px);
+  pointer-events: none;
+  z-index: 0;
+  animation: floaty 7s ease-in-out infinite;
+}
+
+.hero__orb--1 {
+  width: 180px;
+  height: 180px;
+  top: 10%;
+  right: 8%;
+  background: rgba(255, 77, 109, 0.28);
+}
+
+.hero__orb--2 {
+  width: 140px;
+  height: 140px;
+  bottom: 12%;
+  left: 6%;
+  background: rgba(45, 212, 191, 0.22);
+  animation-delay: -2.5s;
+}
+
+.hero__num {
+  display: inline-block;
+  background: linear-gradient(120deg, var(--coral), var(--sun), var(--coral));
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmer 4s linear infinite;
+}
+
+.countdown__unit span.is-tick {
+  animation: tickPop 0.35s var(--ease);
+}
+
+/* Marquee energy */
+.marquee__track {
+  animation-duration: 42s;
+}
+
+.marquee:hover .marquee__track {
+  animation-play-state: paused;
+}
+
+/* Cards / interactive */
+.btn {
+  transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease), background 0.25s, filter 0.25s;
+}
+
+.btn:active {
+  transform: translateY(1px) scale(0.98);
+}
+
+.vibe-card,
+.faq__item,
+.place__facts li,
+.gallery__card,
+.gallery__note,
+.timeline__item,
+.music__panel > *,
+.wish-wall li {
+  transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease), border-color 0.35s;
+}
+
+.vibe-card:hover,
+.faq__item:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 44px rgba(23, 20, 26, 0.12);
+}
+
+  .place__map,
+.place__map-wrap .place__map {
+  transition: transform 0.4s var(--ease), box-shadow 0.4s var(--ease);
+}
+
+.place__map-wrap:hover .place__map {
+  transform: translateY(-4px);
+}
+
+.timeline__item:hover {
+  transform: translateY(-4px);
+}
+
+.timeline__item:hover .timeline__time time {
+  color: var(--sun);
+}
+
+.choice__card .choice__face {
+  transition: transform 0.2s var(--ease), border-color 0.2s, background 0.2s, box-shadow 0.2s;
+}
+
+.song-list li {
+  transition: transform 0.25s var(--ease), background 0.25s;
+  animation: popIn 0.4s var(--ease) both;
+}
+
+.song-list li:hover {
+  transform: translateX(4px);
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.audio-fab {
+  transition: transform 0.3s var(--ease), box-shadow 0.3s;
+}
+
+.audio-fab:hover {
+  transform: translateY(-3px) scale(1.03);
+}
+
+.topbar__mark {
+  display: grid;
+  animation: floaty 3.2s ease-in-out infinite;
+}
+
+/* Reveal variants */
+.reveal {
+  opacity: 0;
+  transform: translateY(26px);
+  transition: opacity 0.75s var(--ease), transform 0.75s var(--ease), filter 0.75s var(--ease);
+  transition-delay: calc(var(--i, 0) * 90ms);
+  filter: blur(4px);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+  filter: blur(0);
+}
+
+.reveal--left {
+  transform: translateX(30px);
+}
+
+.reveal--left.is-visible {
+  transform: none;
+}
+
+.reveal--pop {
+  transform: scale(0.9);
+}
+
+.reveal--pop.is-visible {
+  transform: none;
+}
+
+@media (min-width: 768px) {
+  /* desktop spacing handled in styles */
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gate__glow,
+  .gate__blob,
+  .ticket,
+  .ticket__btn,
+  .ticket__btn span,
+  .ticket__age,
+  .gate__hint,
+  .hero__bg,
+  .hero__orb,
+  .hero__num,
+  .marquee__track,
+  .song-list li,
+  .topbar__mark,
+  .site.is-entering,
+  .countdown__unit span.is-tick,
+  .audio-fab__eq i {
+    animation: none !important;
+  }
+
+  .reveal,
+  .vibe-card,
+  .faq__item,
+  .btn,
+  .place__map,
+  .song-list li,
+  .audio-fab,
+  .choice__card .choice__face {
+    transition: none !important;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+
+  .vibe-card:hover,
+  .faq__item:hover,
+  .place__map:hover,
+  .song-list li:hover,
+  .audio-fab:hover,
+  .btn:hover {
+    transform: none;
+  }
+}

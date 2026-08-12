@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="description" content="Միլենան հրավիրում է քեզ իր 25-ամյակին։ Ամսաթիվ, վայր, ծրագիր, երաժշտություն և մասնակցության հաստատում՝ մեկ հղումով։" />
+  <meta name="theme-color" content="#ff4d6d" />
+  <meta property="og:title" content="Միլենա · 25 — Birthday Invite" />
+  <meta property="og:description" content="Գալի՞ս ես։ Բացիր հրավերը և հաստատիր մասնակցությունը։" />
+  <title>Միլենա · 25 — ծննդյան հրավեր</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Noto+Sans+Armenian:wght@300;400;500;600;700&family=Noto+Serif+Armenian:ital,wght@0,400;0,600;1,400&family=Syne:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js" defer></script>
+  <link rel="stylesheet" href="styles.css?v=20260920r" />
+  <link rel="stylesheet" href="animations.css?v=20260920r" />
+  <link rel="stylesheet" href="mobile.css?v=20260920r" />
+</head>
+<body class="is-locked">
+  <div class="noise" aria-hidden="true"></div>
+
+  <!-- Intro -->
+  <div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gateTitle">
+    <div class="gate__glow" aria-hidden="true"></div>
+    <div class="ticket" id="ticket">
+      <div class="ticket__stub">
+        <span class="ticket__age">25</span>
+        <span class="ticket__admit">ADMIT ONE</span>
+      </div>
+      <div class="ticket__main">
+        <p class="ticket__eyebrow">Birthday invite</p>
+        <h1 class="ticket__title" id="gateTitle">Միլենա</h1>
+        <p class="ticket__meta">20 · 09 · 2026 · Երևան</p>
+        <button type="button" class="ticket__btn" id="openInvite">
+          Բացել հրավերը
+          <span aria-hidden="true">→</span>
+        </button>
+      </div>
+    </div>
+    <p class="gate__hint">Մեկ հպում՝ և սկսում ենք</p>
+  </div>
+
+  <div class="site" id="site" hidden>
+    <header class="topbar" id="topbar">
+      <a href="#top" class="topbar__brand">
+        <span class="topbar__mark" aria-hidden="true">25</span>
+        <span class="topbar__brand-text">
+          <strong>Միլենա</strong>
+          <small>20 · 09 · 2026</small>
+        </span>
+      </a>
+
+      <nav class="topbar__nav" aria-label="Գլխավոր">
+        <a href="#vibe">Վայբ</a>
+        <a href="#plan">Ծրագիր</a>
+        <a href="#place">Վայր</a>
+        <a href="#music">Երաժշտություն</a>
+        <a href="#rsvp" class="topbar__cta">Գրանցվել</a>
+      </nav>
+
+      <div class="topbar__actions">
+        <a href="#rsvp" class="topbar__cta topbar__cta--mobile">Գրանցվել</a>
+        <button class="topbar__toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="navDrawer" aria-label="Բացել մենյուն">
+          <span class="topbar__burger" aria-hidden="true">
+            <i></i><i></i><i></i>
+          </span>
+        </button>
+      </div>
+    </header>
+
+    <div class="nav-drawer" id="navDrawer" hidden>
+      <button type="button" class="nav-drawer__backdrop" data-close-nav aria-label="Փակել"></button>
+      <div class="nav-drawer__panel" role="dialog" aria-modal="true" aria-label="Մենյու">
+        <div class="nav-drawer__head">
+          <div class="nav-drawer__brand">
+            <span class="nav-drawer__mark" aria-hidden="true">25</span>
+            <div>
+              <strong>Միլենա</strong>
+              <small>Ծննդյան հրավեր</small>
+            </div>
+          </div>
+          <button type="button" class="nav-drawer__close" data-close-nav aria-label="Փակել մենյուն">
+            <span aria-hidden="true"></span>
+          </button>
+        </div>
+
+        <nav class="nav-drawer__nav" aria-label="Բաժիններ">
+          <a href="#vibe" data-nav-link><span>01</span>Վայբ</a>
+          <a href="#plan" data-nav-link><span>02</span>Ծրագիր</a>
+          <a href="#place" data-nav-link><span>03</span>Վայր</a>
+          <a href="#music" data-nav-link><span>04</span>Երաժշտություն</a>
+          <a href="#wishes" data-nav-link><span>05</span>Մաղթանքներ</a>
+          <a href="#faq" data-nav-link><span>06</span>Հարցեր</a>
+        </nav>
+
+        <div class="nav-drawer__foot">
+          <p>20 սեպտեմբերի · 20:00 · Երևան</p>
+          <a href="#rsvp" class="btn btn--primary" data-nav-link>Հաստատել մասնակցությունը</a>
+        </div>
+      </div>
+    </div>
+
+    <main id="main">
+      <!-- Hero -->
+      <section class="hero" id="top">
+        <div class="hero__bg" aria-hidden="true"></div>
+        <div class="hero__orb hero__orb--1" aria-hidden="true"></div>
+        <div class="hero__orb hero__orb--2" aria-hidden="true"></div>
+        <div class="hero__content">
+          <p class="hero__eyebrow reveal">Դու հրավիրված ես</p>
+          <h1 class="hero__title reveal reveal--pop">
+            <span class="hero__name">Միլենա</span>
+            <span class="hero__slash" aria-hidden="true">/</span>
+            <span class="hero__num">25</span>
+          </h1>
+          <p class="hero__lede reveal">
+            Մի գիշեր՝ լավ մարդիկ, բարձր երաժշտություն և զրույցներ մինչև ուշ։
+            Առանց ավելորդ պաշտոնականության։
+          </p>
+
+          <div class="countdown reveal" id="countdown" aria-live="polite" aria-label="Մնացած ժամանակ">
+            <div class="countdown__unit"><span data-unit="days">00</span><small>օր</small></div>
+            <div class="countdown__unit"><span data-unit="hours">00</span><small>ժամ</small></div>
+            <div class="countdown__unit"><span data-unit="minutes">00</span><small>րոպե</small></div>
+            <div class="countdown__unit"><span data-unit="seconds">00</span><small>վրկ</small></div>
+          </div>
+
+          <div class="hero__actions reveal">
+            <a href="#rsvp" class="btn btn--primary btn--magnetic">Ես գալիս եմ</a>
+            <button type="button" class="btn btn--ghost btn--magnetic" id="shareBtn">Կիսվել</button>
+            <a
+              class="btn btn--ghost btn--magnetic"
+              href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=%D5%84%D5%AB%D5%AC%D5%A5%D5%B6%D5%A1%C2%B725&dates=20260920T160000Z/20260920T220000Z&details=%D5%84%D5%AB%D5%AC%D5%A5%D5%B6%D5%A1%D5%B5%D5%AB+25-%D5%A1%D5%B4%D5%B5%D5%A1%D5%AF&location=%D5%85%D6%80%D6%87%D5%A1%D5%B6"
+              target="_blank"
+              rel="noopener noreferrer"
+            >Օրացույց</a>
+          </div>
+        </div>
+      </section>
+
+      <div class="marquee" aria-hidden="true">
+        <div class="marquee__track">
+          <div class="marquee__group">
+            <span>CAKE</span><i></i>
+            <span>DANCE</span><i></i>
+            <span>TOAST</span><i></i>
+            <span>FRIENDS</span><i></i>
+            <span>NO BORING PART</span><i></i>
+            <span>25</span><i></i>
+            <span>ՏՈՐԹ</span><i></i>
+            <span>ՊԱՐ</span><i></i>
+            <span>ԸՆԿԵՐՆԵՐ</span><i></i>
+            <span>MUSIC</span><i></i>
+            <span>LATE NIGHT</span><i></i>
+            <span>ՄԻԼԵՆԱ</span><i></i>
+            <span>GOOD VIBES</span><i></i>
+            <span>ՈՒՐԱԽՈՒԹՅՈՒՆ</span><i></i>
+            <span>PARTY</span><i></i>
+            <span>YES</span><i></i>
+          </div>
+          <div class="marquee__group" aria-hidden="true">
+            <span>CAKE</span><i></i>
+            <span>DANCE</span><i></i>
+            <span>TOAST</span><i></i>
+            <span>FRIENDS</span><i></i>
+            <span>NO BORING PART</span><i></i>
+            <span>25</span><i></i>
+            <span>ՏՈՐԹ</span><i></i>
+            <span>ՊԱՐ</span><i></i>
+            <span>ԸՆԿԵՐՆԵՐ</span><i></i>
+            <span>MUSIC</span><i></i>
+            <span>LATE NIGHT</span><i></i>
+            <span>ՄԻԼԵՆԱ</span><i></i>
+            <span>GOOD VIBES</span><i></i>
+            <span>ՈՒՐԱԽՈՒԹՅՈՒՆ</span><i></i>
+            <span>PARTY</span><i></i>
+            <span>YES</span><i></i>
+          </div>
+        </div>
+      </div>
+
+      <!-- Vibe -->
+      <section class="section vibe" id="vibe">
+        <div class="container">
+          <header class="section__head reveal">
+            <p class="eyebrow">The vibe</p>
+            <h2>Ինչպես է <span class="accent">լինելու</span></h2>
+            <p class="section__lede">Թեթև, աղմկոտ այնքան, որքան պետք է, և հարմար բոլորի համար։</p>
+          </header>
+          <ul class="vibe__grid">
+            <li class="vibe-card vibe-card--a reveal" style="--i:0">
+              <span class="vibe-card__index" aria-hidden="true">01</span>
+              <span class="vibe-card__tag">Dress</span>
+              <h3>Հագուստ</h3>
+              <p>Ինչով քեզ լավ ես զգում։ Գունավոր՝ ողջունելի է։ Կոստյում պարտադիր չէ։</p>
+            </li>
+            <li class="vibe-card vibe-card--b reveal" style="--i:1">
+              <span class="vibe-card__index" aria-hidden="true">02</span>
+              <span class="vibe-card__tag">Energy</span>
+              <h3>Էներգիա</h3>
+              <p>Եկեք պատրաստ՝ խոսելու, պարելու և մի քիչ աղմկելու։</p>
+            </li>
+            <li class="vibe-card vibe-card--c reveal" style="--i:2">
+              <span class="vibe-card__index" aria-hidden="true">03</span>
+              <span class="vibe-card__tag">Gifts</span>
+              <h3>Նվերներ</h3>
+              <p>Պարտադիր չէ։ Եթե ուզում եք՝ ծաղիկ, շիշ կամ պարզապես լավ տրամադրություն։</p>
+            </li>
+            <li class="vibe-card vibe-card--d reveal" style="--i:3">
+              <span class="vibe-card__index" aria-hidden="true">04</span>
+              <span class="vibe-card__tag">Plus one</span>
+              <h3>+1</h3>
+              <p>Կարող եք բերել մեկ հյուրի։ Գրանցվելիս նշեք անունը։</p>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Plan -->
+      <section class="section plan" id="plan">
+        <div class="container">
+          <header class="section__head reveal">
+            <p class="eyebrow">Tonight</p>
+            <h2>Օրվա <span class="accent">ծրագիր</span></h2>
+            <p class="section__lede">Չորս պարզ մաս · առանց խիստ ժամանակացույցի, բայց հստակ ռիթմով։</p>
+          </header>
+          <ol class="timeline reveal" id="timeline">
+            <li class="timeline__item reveal" style="--i:0">
+              <div class="timeline__time">
+                <span class="timeline__step">01</span>
+                <time>20:00</time>
+              </div>
+              <div class="timeline__body">
+                <h3>Հավաք</h3>
+                <p>Խմիչքներ, ողջույններ, առաջին ֆոտոները։</p>
+              </div>
+            </li>
+            <li class="timeline__item reveal" style="--i:1">
+              <div class="timeline__time">
+                <span class="timeline__step">02</span>
+                <time>21:00</time>
+              </div>
+              <div class="timeline__body">
+                <h3>Սեղան</h3>
+                <p>Ուտելիք, toast-եր և «ինչու 25-ը լավ տարիք է»։</p>
+              </div>
+            </li>
+            <li class="timeline__item reveal" style="--i:2">
+              <div class="timeline__time">
+                <span class="timeline__step">03</span>
+                <time>22:30</time>
+              </div>
+              <div class="timeline__body">
+                <h3>Տորթ</h3>
+                <p>Մոմեր, ցանկություն և պարտադիր խմբային ֆոտո։</p>
+              </div>
+            </li>
+            <li class="timeline__item reveal" style="--i:3">
+              <div class="timeline__time">
+                <span class="timeline__step">04</span>
+                <time>23:00+</time>
+              </div>
+              <div class="timeline__body">
+                <h3>Dance floor</h3>
+                <p>Playlist-ը քոնն է էլի՝ ավելացրու երգ ներքևում։</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- Place -->
+      <section class="section place" id="place">
+        <div class="container">
+          <div class="place__layout">
+            <div class="place__copy reveal">
+              <p class="eyebrow">Location</p>
+              <h2>Որտե՞ղ ենք <span class="accent">հանդիպում</span></h2>
+              <p class="section__lede">
+                Երևան · ներքին բակ / lounge տարածք։ Մանրամասն հասցեն և pin-ը՝ քարտեզում։
+              </p>
+              <ul class="place__facts">
+                <li>
+                  <span class="place__fact-icon" aria-hidden="true">📍</span>
+                  <div>
+                    <strong>Հասցե</strong>
+                    <span>Թումանյան 40, Երևան</span>
+                  </div>
+                </li>
+                <li>
+                  <span class="place__fact-icon" aria-hidden="true">🕒</span>
+                  <div>
+                    <strong>Ժամ</strong>
+                    <span>20:00 — ուշ</span>
+                  </div>
+                </li>
+                <li>
+                  <span class="place__fact-icon" aria-hidden="true">🅿️</span>
+                  <div>
+                    <strong>Ավտոկայանատեղի</strong>
+                    <span>Կա մոտակայքում</span>
+                  </div>
+                </li>
+              </ul>
+              <div class="place__actions">
+                <a class="btn btn--primary" href="https://maps.google.com/?q=Tumanyan+40+Yerevan" target="_blank" rel="noopener noreferrer">Google Maps</a>
+                <a class="btn btn--ghost" href="https://yandex.com/maps/?text=Tumanyan%2040%20Yerevan" target="_blank" rel="noopener noreferrer">Yandex Maps</a>
+              </div>
+            </div>
+            <div class="place__map-wrap reveal reveal--left" style="--i:1">
+              <div class="place__map-badge">PIN · Երևան</div>
+              <div class="place__map">
+                <iframe
+                  title="Քարտեզ"
+                  loading="lazy"
+                  referrerpolicy="no-referrer-when-downgrade"
+                  src="https://maps.google.com/maps?q=Tumanyan%2040%20Yerevan&t=&z=15&ie=UTF8&iwloc=&output=embed"
+                ></iframe>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Music -->
+      <section class="section music" id="music">
+        <div class="container">
+          <header class="section__head reveal">
+              <p class="eyebrow">Playlist</p>
+              <h2>Ավելացրու երգ <span class="accent">երեկոյին</span></h2>
+            <p class="section__lede">Գրիր արտիստին և երգը — կհավաքենք ընդհանուր ցանկը պարահրապարակի համար։</p>
+          </header>
+
+          <div class="music__panel reveal">
+            <form class="song-form" id="songForm">
+              <p class="music__form-title">Նոր երգ</p>
+              <label class="field">
+                <span>Քո անունը</span>
+                <input type="text" name="from" required maxlength="40" placeholder="Օր.՝ Անի" autocomplete="name" />
+              </label>
+              <div class="song-form__row">
+                <label class="field">
+                  <span>Արտիստ</span>
+                  <input type="text" name="artist" required maxlength="50" placeholder="Օր.՝ The Weeknd" />
+                </label>
+                <label class="field">
+                  <span>Երգ</span>
+                  <input type="text" name="title" required maxlength="60" placeholder="Օր.՝ Blinding Lights" />
+                </label>
+              </div>
+              <button type="submit" class="btn btn--primary song-form__submit">Ավելացնել ցանկին</button>
+              <p class="song-form__hint" id="songHint" hidden>Ավելացվեց։ Շնորհակալություն։</p>
+            </form>
+
+            <div class="playlist">
+              <div class="playlist__head">
+                <p class="playlist__title">Երեկոյի ցանկ</p>
+                <p class="playlist__count" id="songCount">0 երգ</p>
+              </div>
+              <div class="playlist__empty" id="songEmpty">
+                <span class="playlist__empty-icon" aria-hidden="true">♪</span>
+                <p>Դեռ դատարկ է</p>
+                <p>Առաջինը դու կարող ես լինել</p>
+              </div>
+              <ol class="song-list" id="songList" aria-live="polite"></ol>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Gallery -->
+      <section class="section gallery" id="gallery">
+        <div class="container">
+          <header class="section__head reveal">
+            <p class="eyebrow">Moodboard</p>
+            <h2>Ինչպես է <span class="accent">զգացվում</span></h2>
+            <p class="section__lede">Մի քիչ տրամադրություն՝ նախքան գալը։ Hover արա՝ մանրամասներ տեսնելու համար։</p>
+          </header>
+
+          <div class="gallery__grid">
+            <figure class="gallery__card gallery__card--hero reveal" style="--i:0">
+              <div class="gallery__media" style="--img:url('https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=1400&q=80')"></div>
+              <figcaption class="gallery__caption">
+                <span class="gallery__tag">Night energy</span>
+                <strong>Լույսեր, մարդիկ, բարձր տրամադրություն</strong>
+                <p>Հիմնական vibe-ը՝ ազատ և աղմկոտ այնքան, որքան պետք է</p>
+              </figcaption>
+            </figure>
+
+            <figure class="gallery__card reveal" style="--i:1">
+              <div class="gallery__media" style="--img:url('https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=900&q=80')"></div>
+              <figcaption class="gallery__caption">
+                <span class="gallery__tag">Cake time</span>
+                <strong>Տորթ և մոմեր</strong>
+                <p>22:30 · պարտադիր խմբային ֆոտո</p>
+              </figcaption>
+            </figure>
+
+            <figure class="gallery__card reveal" style="--i:2">
+              <div class="gallery__media" style="--img:url('https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=900&q=80')"></div>
+              <figcaption class="gallery__caption">
+                <span class="gallery__tag">Music</span>
+                <strong>Dance floor</strong>
+                <p>Քո երգը կարող է հայտնվել ցանկում</p>
+              </figcaption>
+            </figure>
+
+            <aside class="gallery__note reveal" style="--i:3">
+              <p class="gallery__note-eyebrow">Tip</p>
+              <p class="gallery__note-title">Բեր լավ տրամադրություն</p>
+              <p class="gallery__note-text">Հագուստը ազատ է։ Գունավոր՝ ողջունելի։ Կոստյում պարտադիր չէ։</p>
+              <a class="gallery__note-link" href="#vibe">Կարդալ vibe →</a>
+            </aside>
+
+            <figure class="gallery__card reveal" style="--i:4">
+              <div class="gallery__media" style="--img:url('https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&fit=crop&w=900&q=80')"></div>
+              <figcaption class="gallery__caption">
+                <span class="gallery__tag">Friends</span>
+                <strong>Սեղանի շուրջ</strong>
+                <p>Toast-եր և երկար զրույցներ</p>
+              </figcaption>
+            </figure>
+
+            <figure class="gallery__card gallery__card--wide reveal" style="--i:5">
+              <div class="gallery__media" style="--img:url('https://images.unsplash.com/photo-1470225620780-dba8ba36b745?auto=format&fit=crop&w=1200&q=80')"></div>
+              <figcaption class="gallery__caption">
+                <span class="gallery__tag">Late night</span>
+                <strong>Մինչև ուշ</strong>
+                <p>Դուռը չենք փակում · եկ երբ կարող ես</p>
+              </figcaption>
+            </figure>
+
+            <figure class="gallery__card reveal" style="--i:6">
+              <div class="gallery__media" style="--img:url('https://images.unsplash.com/photo-1429962714451-bb934ecdc4ec?auto=format&fit=crop&w=900&q=80')"></div>
+              <figcaption class="gallery__caption">
+                <span class="gallery__tag">Crowd</span>
+                <strong>Մեր մարդիկ</strong>
+                <p>+1-ը բերելու դեպքում նշիր գրանցման ժամանակ</p>
+              </figcaption>
+            </figure>
+
+            <figure class="gallery__card reveal" style="--i:7">
+              <div class="gallery__media" style="--img:url('https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?auto=format&fit=crop&w=900&q=80')"></div>
+              <figcaption class="gallery__caption">
+                <span class="gallery__tag">Cheers</span>
+                <strong>Առաջին toast-ը</strong>
+                <p>20:00-ից սկսած · մի ուշացիր շատ</p>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- Wishes -->
+      <section class="section wishes" id="wishes">
+        <div class="container">
+          <header class="section__head reveal">
+            <p class="eyebrow">Wall of wishes</p>
+            <h2>Թող <span class="accent">մաղթանք</span></h2>
+            <p class="section__lede">Կարճ, ազնիվ, կարող է նաև մի քիչ խենթ լինել։</p>
+          </header>
+          <div class="wishes__layout reveal">
+            <form class="wish-form" id="wishForm">
+              <p class="wishes__form-title">Նոր մաղթանք</p>
+              <label class="field">
+                <span>Անուն</span>
+                <input type="text" name="name" required maxlength="40" placeholder="Քո անունը" />
+              </label>
+              <label class="field">
+                <span>Մաղթանք</span>
+                <textarea name="text" required maxlength="220" rows="3" placeholder="Գրիր այստեղ…"></textarea>
+              </label>
+              <button type="submit" class="btn btn--primary">Ուղարկել պատին</button>
+            </form>
+            <div class="wish-board">
+              <p class="wish-board__label">Պատը</p>
+              <ul class="wish-wall" id="wishWall" aria-live="polite"></ul>
+              <p class="wish-board__empty" id="wishEmpty">Դեռ դատարկ է — առաջին մաղթանքը քոնը կարող է լինել։</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      <section class="section faq" id="faq">
+        <div class="container">
+          <div class="faq__layout">
+            <header class="faq__intro reveal">
+              <p class="eyebrow">FAQ</p>
+              <h2>Հաճախակի <span class="accent">հարցեր</span></h2>
+              <p class="section__lede">Կարճ պատասխաններ՝ առանց երկար նամակների։ Եթե դեռ հարց ունես՝ գրիր գրանցման ժամանակ։</p>
+              <div class="faq__highlight">
+                <div>
+                  <strong>արագ պատասխան</strong>
+                  <p>ամենակարևոր կետերը մեկ տեղում</p>
+                </div>
+              </div>
+              <a class="btn btn--primary faq__cta" href="#rsvp">Գրանցվել հիմա</a>
+            </header>
+
+            <div class="faq__list">
+              <details class="faq__item reveal" style="--i:0" open>
+                <summary>
+                  <span class="faq__num">01</span>
+                  <span class="faq__q">
+                    <span class="faq__tag">Guests</span>
+                    Երեխաներ կարո՞ղ են գալ
+                  </span>
+                  <span class="faq__icon" aria-hidden="true"></span>
+                </summary>
+                <div class="faq__answer">
+                  <p>Այո, եթե հարմար է ձեզ։ Պարզապես նշեք գրանցման ձևում՝ որ իմանանք քանի տեղ պահել։</p>
+                </div>
+              </details>
+
+              <details class="faq__item reveal" style="--i:1">
+                <summary>
+                  <span class="faq__num">02</span>
+                  <span class="faq__q">
+                    <span class="faq__tag">Deadline</span>
+                    Մինչև ե՞րբ հաստատել
+                  </span>
+                  <span class="faq__icon" aria-hidden="true"></span>
+                </summary>
+                <div class="faq__answer">
+                  <p>Մինչև <strong>13 սեպտեմբերի</strong>՝ որ ճիշտ հաշվենք սեղանը, տորթը և տեղերը։</p>
+                </div>
+              </details>
+
+              <details class="faq__item reveal" style="--i:2">
+                <summary>
+                  <span class="faq__num">03</span>
+                  <span class="faq__q">
+                    <span class="faq__tag">Bring</span>
+                    Ի՞նչ բերել
+                  </span>
+                  <span class="faq__icon" aria-hidden="true"></span>
+                </summary>
+                <div class="faq__answer">
+                  <p>Լավ տրամադրություն։ Նվեր պարտադիր չէ։ Եթե ուզում ես՝ ծաղիկ, շիշ կամ պարզապես քո սիրելի երգը playlist-ում։</p>
+                </div>
+              </details>
+
+              <details class="faq__item reveal" style="--i:3">
+                <summary>
+                  <span class="faq__num">04</span>
+                  <span class="faq__q">
+                    <span class="faq__tag">Timing</span>
+                    Ուշանալ կարելի՞ է
+                  </span>
+                  <span class="faq__icon" aria-hidden="true"></span>
+                </summary>
+                <div class="faq__answer">
+                  <p>Ավելի լավ՝ մինչև <strong>20:30</strong>։ Բայց դուռը չենք փակում․ եկ երբ կարող ես։</p>
+                </div>
+              </details>
+
+              <details class="faq__item reveal" style="--i:4">
+                <summary>
+                  <span class="faq__num">05</span>
+                  <span class="faq__q">
+                    <span class="faq__tag">Parking</span>
+                    Որտե՞ղ կանգնեցնել մեքենան
+                  </span>
+                  <span class="faq__icon" aria-hidden="true"></span>
+                </summary>
+                <div class="faq__answer">
+                  <p>Մոտակայքում կա ավտոկայանատեղի։ Եթե չգտնես՝ գրիր մեզ, կուղարկենք pin։</p>
+                </div>
+              </details>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- RSVP -->
+      <section class="section rsvp" id="rsvp">
+        <div class="container">
+          <div class="rsvp__shell reveal">
+            <div class="rsvp__aside">
+              <p class="eyebrow">Գրանցում</p>
+              <h2 class="rsvp__title">Գալի՞ս <span class="accent">ես</span></h2>
+              <p class="rsvp__lede">Մեկ րոպե՝ և մենք գիտենք՝ քանի ափսե դնենք։</p>
+
+              <ul class="rsvp__meta">
+                <li>
+                  <span class="rsvp__meta-label">Երբ</span>
+                  <strong>20 սեպտեմբերի</strong>
+                </li>
+                <li>
+                  <span class="rsvp__meta-label">Ժամ</span>
+                  <strong>20:00</strong>
+                </li>
+                <li>
+                  <span class="rsvp__meta-label">Մինչև</span>
+                  <strong>13 սեպտեմբեր</strong>
+                </li>
+              </ul>
+
+              <div class="rsvp__note-card">
+                <span>Tip</span>
+                <p>+1 բերելու դեպքում գրիր հյուրի անունը։ Ալերգիա կամ հատուկ նշում՝ ներքևում։</p>
+              </div>
+            </div>
+
+            <form class="rsvp-form" id="rsvpForm">
+              <label class="field">
+                <span>Անուն Ազգանուն</span>
+                <input type="text" name="name" required maxlength="60" placeholder="Օր.՝ Անի Սարգսյան" autocomplete="name" />
+              </label>
+
+              <fieldset class="choice">
+                <legend>Մասնակցություն</legend>
+                <div class="choice__grid">
+                  <label class="choice__card">
+                    <input type="radio" name="status" value="yes" checked />
+                    <span class="choice__face">
+                      <span class="choice__emoji" aria-hidden="true">✓</span>
+                      <span class="choice__title">Այո</span>
+                      <span class="choice__sub">կգամ</span>
+                    </span>
+                  </label>
+                  <label class="choice__card">
+                    <input type="radio" name="status" value="maybe" />
+                    <span class="choice__face">
+                      <span class="choice__emoji" aria-hidden="true">?</span>
+                      <span class="choice__title">Գուցե</span>
+                      <span class="choice__sub">դեռ տեսնեմ</span>
+                    </span>
+                  </label>
+                  <label class="choice__card">
+                    <input type="radio" name="status" value="no" />
+                    <span class="choice__face">
+                      <span class="choice__emoji" aria-hidden="true">×</span>
+                      <span class="choice__title">Ոչ</span>
+                      <span class="choice__sub">չեմ կարող</span>
+                    </span>
+                  </label>
+                </div>
+              </fieldset>
+
+              <div class="rsvp-form__row">
+                <label class="field">
+                  <span>+1 (ըստ ցանկության)</span>
+                  <input type="text" name="plus" maxlength="60" placeholder="Հյուրի անուն" />
+                </label>
+                <label class="field">
+                  <span>Հեռախոս / Telegram</span>
+                  <input type="text" name="contact" maxlength="60" placeholder="@username կամ համար" />
+                </label>
+              </div>
+
+              <label class="field">
+                <span>Նշում</span>
+                <textarea name="note" maxlength="180" rows="3" placeholder="Ալերգիա, երգ, կամ պարզապես hi"></textarea>
+              </label>
+
+              <button type="submit" class="btn btn--primary rsvp__submit">Հաստատել մասնակցությունը</button>
+              <p class="rsvp__ok" id="rsvpOk" hidden>Շնորհակալություն։ Սպասում ենք քեզ 🎉</p>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p class="footer__brand">Միլենա · 25</p>
+      <p>Սեպտեմբեր 20, 2026 · Երևան</p>
+      <div class="footer__links">
+        <a href="#top">Վերև</a>
+        <button type="button" id="replayIntro">Բացել նորից</button>
+      </div>
+    </footer>
+
+    <nav class="mobile-dock" aria-label="Արագ գործողություններ">
+      <a href="#place" class="mobile-dock__link">Վայր</a>
+      <a href="#rsvp" class="mobile-dock__cta">Գրանցվել</a>
+      <a href="#music" class="mobile-dock__link">Երգ</a>
+    </nav>
+  </div>
+
+  <button type="button" class="audio-fab" id="audioToggle" hidden aria-pressed="false" aria-label="Երաժշտություն միացնել / անջատել">
+    <span class="audio-fab__eq" aria-hidden="true"><i></i><i></i><i></i></span>
+    <span class="audio-fab__label">Off</span>
+  </button>
+
+  <audio id="bgAudio" loop preload="metadata">
+    <!-- Pixabay Content License · FASSounds — Lofi Study (calm background) -->
+    <source src="vibe.mp3" type="audio/mpeg" />
+  </audio>
+
+  <script src="countdown.js?v=20260920r" defer></script>
+  <script src="main.js?v=20260920r" defer></script>
+</body>
+</html>
